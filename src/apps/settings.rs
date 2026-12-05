@@ -32,8 +32,7 @@ pub const NET3_SSID: &str = "MyCrDroid";
 
 const ROW_X: i32 = 30;
 const ROW_W: i32 = 350;
-const ROW_H: i32 = 42;
-const ROW_Y: [i32; 4] =;
+const ROW_Y: [i32; 4] = [80_i32, 130_i32, 180_i32, 230_i32];
 const CONNECT_BTN: Btn = Btn::new(105, 370, 200, 50);
 
 /// What the Wi-Fi radio is doing (set by main every frame).
@@ -56,8 +55,8 @@ fn net_name(net: u8) -> &'static str {
     match net {
         MODE_HOME => if HOME_SSID.is_empty() { "(home not set)" } else { HOME_SSID },
         MODE_HOTSPOT => if HOTSPOT_SSID.is_empty() { "(hotspot not set)" } else { HOTSPOT_SSID },
-        _ => "Auto",
         MODE_NET3 => if NET3_SSID.is_empty() { "(net3 not set)" } else { NET3_SSID },
+        _ => "Auto",
     }
 }
 
@@ -119,15 +118,18 @@ impl SettingsApp {
         let small = MonoTextStyle::new(&FONT_8X13, Rgb565::CSS_GRAY);
         let _ = Text::with_alignment("Wi-Fi network", Point::new(205, 70), small, Alignment::Center).draw(d);
 
-        let labels: [SBuf<32>; 3] = {
+                let labels: [SBuf<32>; 4] = {
             let mut a: SBuf<32> = SBuf::new();
             let _ = write!(a, "Auto ({} first)", net_name(MODE_HOME));
             let mut b: SBuf<32> = SBuf::new();
             let _ = b.write_str(net_name(MODE_HOME));
             let mut c: SBuf<32> = SBuf::new();
             let _ = c.write_str(net_name(MODE_HOTSPOT));
-            [a, b, c]
+            let mut d_lbl: SBuf<32> = SBuf::new();
+            let _ = d_lbl.write_str(net_name(MODE_NET3));
+            [a, b, c, d_lbl]
         };
+
         for (i, &ry) in ROW_Y.iter().enumerate() {
             let sel = self.mode == i as u8;
             let bg = if sel { widgets::TEAL } else { Rgb565::new(3, 6, 4) };
