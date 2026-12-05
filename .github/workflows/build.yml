@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install espup and espflash
         run: |
-          cargo install espup espflash --locked
+          RUSTUP_TOOLCHAIN=stable cargo install espup espflash --locked
           espup install --targets esp32s3 --std
       - name: Build firmware
         run: |
