@@ -32,6 +32,7 @@ pub const NET3_SSID: &str = "MyCrDroid";
 
 const ROW_X: i32 = 30;
 const ROW_W: i32 = 350;
+const ROW_H: i32 = 42;
 const ROW_Y: [i32; 4] = [80_i32, 130_i32, 180_i32, 230_i32];
 const CONNECT_BTN: Btn = Btn::new(105, 370, 200, 50);
 
