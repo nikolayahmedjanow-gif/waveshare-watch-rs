@@ -230,7 +230,7 @@ async fn ntp_sync(
             let unix_secs = ntp_secs.wrapping_sub(2_208_988_800);
             // Convert to hours/minutes/seconds in America/New_York.
             // EST = UTC-5, EDT = UTC-4; is_us_dst() picks the right one.
-            let offset_secs: i32 = if is_us_dst(unix_secs) { -4 * 3600 } else { -5 * 3600 };
+            let offset_secs: i32 = 5 * 3600;
             let local_secs = (unix_secs as i64 + offset_secs as i64) as u32;
             let time_of_day = local_secs % 86400;
             let hours = (time_of_day / 3600) as u8;
