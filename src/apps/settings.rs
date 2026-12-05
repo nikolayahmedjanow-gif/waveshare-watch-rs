@@ -24,15 +24,16 @@ use crate::apps::widgets::{self, Btn, SBuf};
 pub const MODE_AUTO: u8 = 0;
 pub const MODE_HOME: u8 = 1;
 pub const MODE_HOTSPOT: u8 = 2;
+pub const MODE_NET3: u8 = 3;
 
-/// Network names compiled into the image (empty if not set at build time).
-pub const HOME_SSID: &str = match option_env!("WIFI_SSID") { Some(s) => s, None => "" };
-pub const HOTSPOT_SSID: &str = match option_env!("WIFI2_SSID") { Some(s) => s, None => "" };
+pub const HOME_SSID: &str = "HomeAP";
+pub const HOTSPOT_SSID: &str = "MssR2025";
+pub const NET3_SSID: &str = "MyCrDroid";
 
 const ROW_X: i32 = 30;
 const ROW_W: i32 = 350;
-const ROW_H: i32 = 50;
-const ROW_Y: [i32; 3] = [84, 144, 204];
+const ROW_H: i32 = 42;
+const ROW_Y: [i32; 4] =;
 const CONNECT_BTN: Btn = Btn::new(105, 370, 200, 50);
 
 /// What the Wi-Fi radio is doing (set by main every frame).
@@ -56,6 +57,7 @@ fn net_name(net: u8) -> &'static str {
         MODE_HOME => if HOME_SSID.is_empty() { "(home not set)" } else { HOME_SSID },
         MODE_HOTSPOT => if HOTSPOT_SSID.is_empty() { "(hotspot not set)" } else { HOTSPOT_SSID },
         _ => "Auto",
+        MODE_NET3 => if NET3_SSID.is_empty() { "(net3 not set)" } else { NET3_SSID },
     }
 }
 
@@ -77,7 +79,8 @@ impl SettingsApp {
         match self.mode {
             MODE_HOME => &[MODE_HOME],
             MODE_HOTSPOT => &[MODE_HOTSPOT],
-            _ => &[MODE_HOME, MODE_HOTSPOT],
+            MODE_NET3 => &[MODE_NET3],
+            _ => &[MODE_HOME, MODE_HOTSPOT, MODE_NET3],
         }
     }
 
