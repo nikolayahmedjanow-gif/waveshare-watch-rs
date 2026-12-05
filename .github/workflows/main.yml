@@ -1,0 +1,27 @@
+name: Build Rust Watch Firmware
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install espup and espflash
+        run: |
+          curl -L https://github.com -o espup
+          chmod +x espup && ./espup install
+          curl -L https://github.com -o espflash.zip
+          unzip espflash.zip && chmod +x espflash && sudo mv espflash /usr/local/bin/
+      - name: Build firmware
+        run: |
+          . $HOME/export-esp.sh
+          cargo build --release
+          espflash save-image --chip esp32s3 --merge --skip-padding --flash-size 32mb target/xtensa-esp32s3-none-elf/release/waveshare-watch-rs watch-merged.bin
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: waveshare-watch-rs
+          path: watch-merged.bin
