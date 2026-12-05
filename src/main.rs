@@ -705,11 +705,12 @@ async fn main(_spawner: Spawner) {
     //   hotspot = WIFI2_SSID / WIFI2_PASS
     // Settings picks Auto (home first, then hotspot) or one of them.
     fn wifi_net_config(net: u8) -> Option<ModeConfig> {
-        let (ssid, pass) = if net == crate::apps::settings::MODE_HOTSPOT {
-            (option_env!("WIFI2_SSID").unwrap_or(""), option_env!("WIFI2_PASS").unwrap_or(""))
-        } else {
-            (option_env!("WIFI_SSID").unwrap_or(""), option_env!("WIFI_PASS").unwrap_or(""))
-        };
+        let (ssid, pass) = match net {
+        crate::apps::settings::MODE_HOTSPOT => (option_env!("MssR2025").unwrap_or(""), option_env!("MssrR2025").unwrap_or("")),
+        crate::apps::settings::MODE_NET3 => (option_env!("MyCrDroid").unwrap_or(""), option_env!("Nike1957").unwrap_or("")),
+        _ => (option_env!("HomeAP").unwrap_or(""), option_env!("Nike1957@AHM").unwrap_or("")),
+    };
+
         if ssid.is_empty() { return None; }
         Some(ModeConfig::Client(ClientConfig::default()
             .with_ssid(alloc::string::String::from(ssid))
