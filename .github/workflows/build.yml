@@ -12,7 +12,7 @@ jobs:
       - name: Install espup and espflash
         run: |
           RUSTUP_TOOLCHAIN=stable cargo install espup espflash --locked
-          espup install --targets esp32s3 --std
+          espup install --targets esp32s3
       - name: Build firmware
         run: |
           . $HOME/export-esp.sh
