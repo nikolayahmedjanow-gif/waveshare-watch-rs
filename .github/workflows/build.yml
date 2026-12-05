@@ -9,13 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: esp-rs/xtensa-toolchain@v1.4
-        with:
-          default: true
-      - name: Install espflash
-        run: cargo install espflash --locked
+      - name: Install espup and espflash
+        run: |
+          cargo install espup espflash --locked
+          espup install --targets esp32s3 --std
       - name: Build firmware
         run: |
+          . $HOME/export-esp.sh
           cargo build --release
           BIN=$(find target/xtensa-esp32s3-none-elf/release -maxdepth 1 -type f -executable | head -n 1)
           espflash save-image --chip esp32s3 --merge --skip-padding --flash-size 32mb "$BIN" watch-merged.bin
