@@ -1,6 +1,6 @@
 // Watchface - renders to any DrawTarget (framebuffer or display)
 
-use embedded_graphics::mono_font::ascii::FONT_10X20;
+use profont::{PROFONT_18_POINT, PROFONT_24_POINT};
 use embedded_graphics::mono_font::MonoTextStyle;
 use embedded_graphics::pixelcolor::Rgb565;
 use embedded_graphics::prelude::*;
