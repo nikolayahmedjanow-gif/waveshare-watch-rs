@@ -300,7 +300,7 @@ impl WatchFace {
             (kr * 2) as u32,
         ).into_styled(PrimitiveStyle::with_fill(Rgb565::WHITE)).draw(d)?;
 
-        let dim = MonoTextStyle::new(&FONT_10X20, Rgb565::CSS_GRAY);
+        let dim = MonoTextStyle::new(&PROFONT_18_POINT, Rgb565::CSS_GRAY);
         Text::new("BLE", Point::new(x + 4, y - 4), dim).draw(d)?;
 
         Ok(())
@@ -337,7 +337,7 @@ impl WatchFace {
         ).into_styled(PrimitiveStyle::with_fill(Rgb565::WHITE)).draw(d)?;
 
         // Label
-        let dim = MonoTextStyle::new(&FONT_10X20, Rgb565::CSS_GRAY);
+        let dim = MonoTextStyle::new(&PROFONT_18_POINT, Rgb565::CSS_GRAY);
         Text::new("WiFi", Point::new(x + 2, y - 4), dim).draw(d)?;
 
         Ok(())
@@ -365,7 +365,7 @@ impl WatchFace {
         // Text: "80M" / "160M" / "240M"
         let mut buf = [0u8; 5];
         let s = fmt_mhz_short(&mut buf, mhz);
-        let ts = MonoTextStyle::new(&FONT_10X20, Rgb565::WHITE);
+        let ts = MonoTextStyle::new(&PROFONT_18_POINT, Rgb565::WHITE);
         Text::with_alignment(
             s,
             Point::new(CPU_BTN_X + CPU_BTN_W / 2, CPU_BTN_Y + 20),
@@ -374,7 +374,7 @@ impl WatchFace {
         ).draw(d)?;
 
         // "CPU" label below button
-        let dim = MonoTextStyle::new(&FONT_10X20, Rgb565::CSS_GRAY);
+        let dim = MonoTextStyle::new(&PROFONT_18_POINT, Rgb565::CSS_GRAY);
         Text::with_alignment(
             "CPU",
             Point::new(CPU_BTN_X + CPU_BTN_W / 2, CPU_BTN_Y + CPU_BTN_H + 16),
@@ -394,7 +394,7 @@ impl WatchFace {
             Size::new(12, 12),
         ).into_styled(PrimitiveStyle::with_fill(Rgb565::new(4, 8, 14))).draw(d)?;
 
-        let ts = MonoTextStyle::new(&FONT_10X20, Rgb565::WHITE);
+        let ts = MonoTextStyle::new(&PROFONT_24_POINT, Rgb565::WHITE);
         Text::with_alignment(
             "APPS",
             Point::new(APPS_BTN_X + APPS_BTN_W / 2, APPS_BTN_Y + 24),
@@ -450,7 +450,7 @@ impl WatchFace {
         let h = BRI_SLIDER_H;
 
         // Label
-        let dim = MonoTextStyle::new(&FONT_10X20, Rgb565::CSS_GRAY);
+        let dim = MonoTextStyle::new(&PROFONT_18_POINT, Rgb565::CSS_GRAY);
         Text::new("Bri", Point::new(x - 2, y - 4), dim).draw(d)?;
 
         // Track background (dark gray pill)
@@ -524,7 +524,7 @@ impl WatchFace {
         // Tiny battery indicator at the bottom (3 chars max: "99%")
         let mut buf = [0u8; 4];
         let s = fmt_bat_short(&mut buf, self.battery_percent);
-        let style = MonoTextStyle::new(&FONT_10X20, Rgb565::new(8, 16, 8));
+        let style = MonoTextStyle::new(&PROFONT_24_POINT, Rgb565::new(8, 16, 8));
         Text::with_alignment(s, Point::new(cx, cy + 110), style, Alignment::Center).draw(d)?;
 
         // Reset dirty flags so the normal renderer does a full redraw on wake.
@@ -544,8 +544,8 @@ impl WatchFace {
         let h = board::LCD_HEIGHT as i32;
         let cx = SCREEN_CX;
 
-        let cyan = MonoTextStyle::new(&FONT_10X20, Rgb565::CYAN);
-        let dim = MonoTextStyle::new(&FONT_10X20, Rgb565::CSS_GRAY);
+        let cyan = MonoTextStyle::new(&PROFONT_24_POINT, Rgb565::CYAN);
+        let dim = MonoTextStyle::new(&PROFONT_24_POINT, Rgb565::CSS_GRAY);
 
         if self.full_redraw {
             // Clear
@@ -696,9 +696,9 @@ impl WatchFace {
         let mut buf = [0u8; 16];
         let s = fmt_batt(&mut buf, self.battery_percent, self.is_charging);
         let st = if self.is_charging {
-            MonoTextStyle::new(&FONT_10X20, Rgb565::GREEN)
+            MonoTextStyle::new(&PROFONT_24_POINT, Rgb565::GREEN)
         } else {
-            MonoTextStyle::new(&FONT_10X20, Rgb565::WHITE)
+            MonoTextStyle::new(&PROFONT_24_POINT, Rgb565::WHITE)
         };
         Text::with_alignment(s, Point::new(cx, y + bh + 25), st, Alignment::Center).draw(d)?;
         Ok(())
