@@ -707,7 +707,7 @@ async fn main(_spawner: Spawner) {
    fn wifi_net_config(net: u8) -> Option<ModeConfig> {
     let (ssid, pass) = match net {
         crate::apps::settings::MODE_HOTSPOT => ("MssR2025", "MssrR2025"),
-        crate::apps::settings::MODE_NET3 => ("MyCrDroid", "Nike1957"),
+        crate::apps::settings::MODE_NET3 => ("MyCrDroid", "NikolaS784501"),
         _ => ("HomeAP", "Nike1957@AHM"),
     };
 
