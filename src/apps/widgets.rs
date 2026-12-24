@@ -4,7 +4,7 @@
 
 use core::fmt::Write;
 
-use embedded_graphics::mono_font::ascii::FONT_10X20;
+use profont::PROFONT_24_POINT;
 use embedded_graphics::mono_font::MonoTextStyle;
 use embedded_graphics::pixelcolor::Rgb565;
 use embedded_graphics::prelude::*;
@@ -73,7 +73,7 @@ impl Btn {
         )
         .into_styled(PrimitiveStyle::with_fill(bg))
         .draw(d);
-        let style = MonoTextStyle::new(&FONT_10X20, fg);
+        let style = MonoTextStyle::new(&PROFONT_24_POINT, fg);
         let _ = Text::with_alignment(
             label,
             Point::new(self.x + self.w / 2, self.y + self.h / 2 + 6),
@@ -91,12 +91,12 @@ pub fn clear<D: DrawTarget<Color = Rgb565>>(d: &mut D, color: Rgb565) {
 }
 
 pub fn title<D: DrawTarget<Color = Rgb565>>(d: &mut D, text: &str, color: Rgb565) {
-    let style = MonoTextStyle::new(&FONT_10X20, color);
+    let style = MonoTextStyle::new(&PROFONT_24_POINT, color);
     let _ = Text::with_alignment(text, Point::new(CX, 38), style, Alignment::Center).draw(d);
 }
 
 pub fn text_center<D: DrawTarget<Color = Rgb565>>(d: &mut D, text: &str, y: i32, color: Rgb565) {
-    let style = MonoTextStyle::new(&FONT_10X20, color);
+    let style = MonoTextStyle::new(&PROFONT_24_POINT, color);
     let _ = Text::with_alignment(text, Point::new(CX, y), style, Alignment::Center).draw(d);
 }
 
